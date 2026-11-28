@@ -1,28 +1,38 @@
 # HiDPI 1080 2.0
 
-Ứng dụng thanh menu cho Mac Apple Silicon (macOS 14 trở lên, đã kiểm tra trên macOS 27.2.1).
-Chọn màn ngoài trong **Hồ sơ màn hình**, chọn độ phân giải và tần số quét, rồi bật HiDPI.
-Khả năng tạo mode 2x, tần số và DDC/CI phụ thuộc vào máy, màn và kết nối.
+A menu bar app for Apple silicon Macs running macOS 14 or later. Tested on macOS 27.2.1.
+Select your external monitor under **Display Profiles**, choose a resolution and refresh rate, then enable HiDPI.
+Available 2× modes, refresh rates, and DDC/CI controls depend on your Mac, monitor, and connection.
 
-- **⌃⌥⌘H** so sánh 1x/2x. **⌃⌥⌘R** về 1x và tắt tự khôi phục.
-- **Phòng thử độ nét**: xem đủ bốn mép, mẫu một pixel và chữ nhỏ. **M** bật/tắt mẫu chuyển động, **Esc** thoát. Mục đầu ra báo mode macOS; dùng OSD của màn để xác nhận tín hiệu vật lý.
-- **Điều khiển màn (DDC/CI)**: đọc trước độ sáng, tương phản, âm lượng và đầu vào. Mục nào không phản hồi sẽ không cho ghi. Nếu không đọc được, kiểm tra DDC/CI trong OSD và thử kết nối trực tiếp.
-- **Tần số nguồn HiDPI → Tự động**: 60 Hz khi chạy pin, khi pin yếu, khi macOS báo nhiệt cao hoặc khi bật Chế độ nguồn điện thấp. Nếu cắm sạc và không có giới hạn thì dùng 100 Hz.
-- **Thiết lập và hồ sơ**: xuất/nhập tệp JSON. Hồ sơ nhập chỉ là mẫu; chọn **Thử hồ sơ** để kiểm tra trên màn hiện tại. Mode mới tự hoàn tác nếu không xác nhận.
+The app interface is currently in Vietnamese. Menu names below are translated for reference.
 
-## Build và phát hành
+## Features
 
-Mở [Releases](https://github.com/1yn3r/HiDPI1080/releases/latest) để tải DMG, rồi kéo **HiDPI 1080.app** vào **Applications**.
+- **Shortcuts:** Press **⌃⌥⌘H** to compare 1× and 2×. Press **⌃⌥⌘R** to return to 1× and disable automatic restoration.
+- **Sharpness Lab:** Check all four screen edges, single-pixel patterns, and small text. Press **M** to toggle the motion test or **Esc** to close the lab. The output value reports the mode macOS selected; use the monitor’s on-screen display (OSD) to verify the physical signal.
+- **Monitor Controls (DDC/CI):** The app reads brightness, contrast, volume, and input before allowing changes. Controls that do not respond are disabled. If reads fail, check whether DDC/CI is enabled in the monitor’s OSD and try a direct connection.
+- **HiDPI Source Refresh Rate → Automatic:** Uses 60 Hz on battery, when the battery is low, when macOS reports high temperatures, or when Low Power Mode is enabled. Uses 100 Hz on AC power when none of those limits applies.
+- **Setup and Profiles:** Import and export JSON profiles. Imported profiles are templates; select **Try Profile** to preview one on the current monitor. Unconfirmed display modes revert automatically.
 
-`sh build.sh` cài vào `~/Applications`. `sh release.sh` tạo DMG và ZIP trong `dist/`.
-Các script cần Apple Command Line Tools và Internet trong lần tải m1ddc đầu tiên.
-Helper m1ddc dùng giấy phép MIT, có thông báo bản quyền trong `Contents/Resources`.
+## Installation
 
-Mặc định build được ký ad hoc để thử cục bộ. Để phát hành ngoài máy phát triển, dùng
-`SIGN_IDENTITY='Developer ID Application: …' NOTARY_PROFILE='…' sh release.sh`
-với chứng chỉ và cấu hình notarytool hợp lệ. App dùng API màn hình ảo không công khai;
-cần kiểm tra tương thích sau các bản cập nhật lớn của macOS.
+Download the DMG from [Releases](https://github.com/1yn3r/HiDPI1080/releases/latest), open it, and drag **HiDPI 1080.app** into **Applications**.
 
-Trong bản cài có Developer ID, **Kiểm tra bản cập nhật đã ký** kiểm tra gói `.app` mới:
-cùng định danh ứng dụng, cùng nhóm ký, chữ ký hợp lệ và phiên bản tăng. Sau khi xác nhận,
-thoát app và thay gói thủ công. Bản ký ad hoc không dùng được bước kiểm tra này.
+## Build and Release
+
+- `sh build.sh` builds and installs the app in `~/Applications`.
+- `sh release.sh` creates a DMG and a ZIP in `dist/`.
+
+The scripts require the Xcode Command Line Tools and an internet connection the first time they download `m1ddc`. The `m1ddc` helper is MIT-licensed; its copyright notice is included in `Contents/Resources`.
+
+Builds are signed ad hoc by default for local testing. For distribution, use a valid Developer ID Application certificate and a configured `notarytool` profile:
+
+```sh
+SIGN_IDENTITY='Developer ID Application: …' NOTARY_PROFILE='…' sh release.sh
+```
+
+The app uses private virtual display APIs. Recheck compatibility after major macOS updates.
+
+## Signed Update Verification
+
+In a Developer ID–signed build, **Verify Signed Update** checks that a replacement `.app` has a valid signature, the same bundle identifier and signing team, and a newer build version. After verification, quit the app and replace it manually. This check is unavailable in ad hoc–signed builds.
