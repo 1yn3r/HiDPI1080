@@ -12,7 +12,9 @@ Khả năng tạo mode 2x, tần số và DDC/CI phụ thuộc vào máy, màn v
 
 ## Build và phát hành
 
-`sh build.sh` cài vào `~/Applications`. `sh release.sh` tạo tệp ZIP tự chứa trong `dist/`.
+Mở [Releases](https://github.com/1yn3r/HiDPI1080/releases/latest) để tải DMG, rồi kéo **HiDPI 1080.app** vào **Applications**.
+
+`sh build.sh` cài vào `~/Applications`. `sh release.sh` tạo DMG và ZIP trong `dist/`.
 Các script cần Apple Command Line Tools và Internet trong lần tải m1ddc đầu tiên.
 Helper m1ddc dùng giấy phép MIT, có thông báo bản quyền trong `Contents/Resources`.
 
